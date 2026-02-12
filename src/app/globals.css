@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-terminal-bg text-terminal-text;
+    font-feature-settings: "liga" 1, "calt" 1;
+  }
+
+  * {
+    @apply border-terminal-border;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-terminal-bg;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-terminal-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-terminal-border-light;
+  }
+}
+
+@layer components {
+  /* Glow border effect */
+  .glow-border-green {
+    box-shadow: 0 0 0 1px rgba(0, 255, 136, 0.2),
+      0 0 15px rgba(0, 255, 136, 0.1);
+  }
+
+  .glow-border-green:hover {
+    box-shadow: 0 0 0 1px rgba(0, 255, 136, 0.4),
+      0 0 25px rgba(0, 255, 136, 0.2);
+  }
+
+  .glow-border-blue {
+    box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.2),
+      0 0 15px rgba(0, 212, 255, 0.1);
+  }
+
+  .glow-border-red {
+    box-shadow: 0 0 0 1px rgba(255, 51, 102, 0.2),
+      0 0 15px rgba(255, 51, 102, 0.1);
+  }
+
+  /* Neon text glow */
+  .text-glow-green {
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5),
+      0 0 20px rgba(0, 255, 136, 0.3);
+  }
+
+  .text-glow-blue {
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5),
+      0 0 20px rgba(0, 212, 255, 0.3);
+  }
+
+  .text-glow-red {
+    text-shadow: 0 0 10px rgba(255, 51, 102, 0.5),
+      0 0 20px rgba(255, 51, 102, 0.3);
+  }
+
+  /* Status indicator pulse */
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+    animation: status-pulse 2s ease-in-out infinite;
+  }
+
+  .status-dot-green {
+    @apply bg-neon-green;
+    box-shadow: 0 0 6px rgba(0, 255, 136, 0.6);
+  }
+
+  .status-dot-red {
+    @apply bg-neon-red;
+    box-shadow: 0 0 6px rgba(255, 51, 102, 0.6);
+  }
+
+  /* Card hover lift effect */
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-2px);
+  }
+
+  /* News ticker */
+  .ticker-wrap {
+    @apply overflow-hidden whitespace-nowrap;
+  }
+
+  .ticker-content {
+    @apply inline-block;
+    animation: ticker 60s linear infinite;
+  }
+
+  .ticker-content:hover {
+    animation-play-state: paused;
+  }
+
+  /* Dashboard grid */
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "prices prices prices prices"
+      "candle candle line line"
+      "youtube youtube twitter alerts";
+    gap: 1rem;
+  }
+
+  @media (max-width: 1280px) {
+    .dashboard-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas:
+        "prices prices"
+        "candle candle"
+        "line line"
+        "youtube twitter"
+        "alerts alerts";
+    }
+  }
+
+  @media (max-width: 768px) {
+    .dashboard-grid {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "prices"
+        "candle"
+        "line"
+        "youtube"
+        "twitter"
+        "alerts";
+    }
+  }
+}
+
+@layer utilities {
+  .area-prices {
+    grid-area: prices;
+  }
+  .area-candle {
+    grid-area: candle;
+  }
+  .area-line {
+    grid-area: line;
+  }
+  .area-youtube {
+    grid-area: youtube;
+  }
+  .area-twitter {
+    grid-area: twitter;
+  }
+  .area-alerts {
+    grid-area: alerts;
+  }
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
